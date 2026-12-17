@@ -117,6 +117,29 @@
                 text-decoration: none !important;
             }
         }
+
+        .contact-copy { min-height: 48px; cursor: copy; }
+        .contact-tooltip {
+            position: absolute; z-index: 30; left: 50%; bottom: calc(100% + 9px);
+            transform: translate(-50%, 5px); opacity: 0; visibility: hidden;
+            width: max-content; max-width: min(290px, 82vw); white-space: normal;
+            text-align: center; line-height: 1.5; padding: 9px 12px; border-radius: 10px;
+            background: #0f172a; color: #fff; font-size: 11px; font-weight: 500;
+            box-shadow: 0 8px 24px rgba(15,23,42,.22); pointer-events: none;
+            transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+        }
+        .contact-copy:hover .contact-tooltip,
+        .contact-copy:focus-visible .contact-tooltip {
+            opacity: 1; visibility: visible; transform: translate(-50%, 0);
+        }
+        .contact-copy.copied .copy-hint { color: #16a34a; }
+        .contact-copy.copied .copy-hint::after { content: " ✓"; }
+        @media (max-width: 639px) {
+            .contact-tooltip { left: 12px; transform: translateY(5px); }
+            .contact-copy:hover .contact-tooltip,
+            .contact-copy:focus-visible .contact-tooltip { transform: translateY(0); }
+        }
+
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-accent-600 selection:text-white">
@@ -185,7 +208,7 @@
 
                     <!-- Name & Title -->
                     <div>
-                        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-normal text-slate-900 dark:text-white leading-tight">
                             SHOVON LAL SAHA
                         </h1>
                         <p class="mt-1 text-lg sm:text-xl font-semibold text-accent-600 dark:text-indigo-400">
@@ -196,7 +219,7 @@
                     <!-- Career Snapshot Badges -->
                     <div class="flex flex-wrap gap-2 pt-1">
                         <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200/70 dark:border-slate-700">
-                            5.8 Years Experience
+                            6+ Years Experience
                         </span>
                         <span class="px-3 py-1 rounded-lg bg-accent-50 dark:bg-indigo-500/10 text-accent-700 dark:text-indigo-300 text-xs font-semibold border border-accent-100 dark:border-indigo-500/20">
                             UI/UX: 3 Years
@@ -212,49 +235,41 @@
 
                 <!-- Profile Avatar -->
                 <div class="shrink-0">
-                    <img src="https://placehold.co/160x160/4f46e5/ffffff?text=SLS"
-                         alt="Shovon Lal Saha"
-                         onerror="this.src='https://placehold.co/160x160/1e293b/ffffff?text=CV'"
-                         class="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl object-cover border-4 border-slate-100 dark:border-slate-800 shadow-sm">
+                    <img src="profile.jpg" alt="Shovon Lal Saha" loading="eager" class="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl object-cover object-center border-4 border-slate-100 dark:border-slate-800 shadow-sm">
                 </div>
             </div>
 
-            <!-- Quick Contact Pills -->
+            <!-- Quick Contact Pills: hover/focus to reveal; click to copy -->
             <div class="mt-7 pt-6 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
-                <!-- Email -->
-                <a href="mailto:shovonlal@outlook.com"
-                   class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-accent-50 dark:hover:bg-indigo-500/10 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 hover:text-accent-600 dark:hover:text-indigo-400 transition-colors">
-                    <svg class="w-4 h-4 shrink-0 text-accent-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                    </svg>
-                    <span class="truncate font-medium">shovonlal@outlook.com</span>
-                </a>
+                <button type="button" data-copy="shovonlal@outlook.com" aria-label="Copy email address"
+                   class="contact-copy group relative flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-accent-50 dark:hover:bg-indigo-500/10 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 hover:text-accent-600 dark:hover:text-indigo-400 transition-colors text-left">
+                    <svg class="w-4 h-4 shrink-0 text-accent-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <span class="font-semibold">Email</span>
+                    <span class="contact-tooltip" role="tooltip">shovonlal@outlook.com</span>
+                    <span class="copy-hint ml-auto text-[10px] text-slate-400">Click to copy</span>
+                </button>
 
-                <!-- Phone -->
-                <a href="tel:+8801519005262"
-                   class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-accent-50 dark:hover:bg-indigo-500/10 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 hover:text-accent-600 dark:hover:text-indigo-400 transition-colors">
-                    <svg class="w-4 h-4 shrink-0 text-accent-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-                    </svg>
-                    <span class="truncate font-medium">+8801519-005262; +8801841-746866</span>
-                </a>
+                <button type="button" data-copy="+8801519-005262; +8801841-746866" aria-label="Copy phone numbers"
+                   class="contact-copy group relative flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-accent-50 dark:hover:bg-indigo-500/10 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 hover:text-accent-600 dark:hover:text-indigo-400 transition-colors text-left">
+                    <svg class="w-4 h-4 shrink-0 text-accent-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a2 2 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    <span class="font-semibold">Phone</span>
+                    <span class="contact-tooltip" role="tooltip">+8801519-005262<br>+8801841-746866</span>
+                    <span class="copy-hint ml-auto text-[10px] text-slate-400">Click to copy</span>
+                </button>
 
-                <!-- Location -->
-                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200">
-                    <svg class="w-4 h-4 shrink-0 text-accent-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                    <span class="truncate font-medium">14/2, Kazi Abdur Rouf Road, Sutrapur, Dhaka</span>
-                </div>
+                <button type="button" data-copy="14/2, Kazi Abdur Rouf Road, Sutrapur, Dhaka" aria-label="Copy address"
+                   class="contact-copy group relative flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-accent-50 dark:hover:bg-indigo-500/10 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 hover:text-accent-600 dark:hover:text-indigo-400 transition-colors text-left">
+                    <svg class="w-4 h-4 shrink-0 text-accent-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span class="font-semibold">Address</span>
+                    <span class="contact-tooltip" role="tooltip">14/2, Kazi Abdur Rouf Road,<br>Sutrapur, Dhaka</span>
+                    <span class="copy-hint ml-auto text-[10px] text-slate-400">Click to copy</span>
+                </button>
 
-                <!-- Portfolio -->
                 <a href="https://www.behance.net/shovonlal" target="_blank" rel="noopener noreferrer"
-                   class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-accent-50 dark:hover:bg-indigo-500/10 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 hover:text-accent-600 dark:hover:text-indigo-400 transition-colors">
-                    <svg class="w-4 h-4 shrink-0 text-accent-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
-                    </svg>
-                    <span class="truncate font-medium">behance.com/shovonlal</span>
+                   class="flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-accent-50 dark:hover:bg-indigo-500/10 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 hover:text-accent-600 dark:hover:text-indigo-400 transition-colors">
+                    <svg class="w-4 h-4 shrink-0 text-accent-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                    <span class="font-semibold">Portfolio</span>
+                    <span class="truncate text-xs">Behance</span>
                 </a>
             </div>
         </section>
@@ -269,7 +284,7 @@
                     Professional Summary
                 </h2>
                 <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
-                    Creative and user-focused UI/UX Designer with 5.8 years of professional experience across graphic design, UI/UX, digital content, motion design and video editing. Skilled in Figma, Adobe Photoshop, Illustrator and InDesign, with hands-on experience in wireframing, prototyping, responsive design and user-centered design.
+                    Creative and user-focused UI/UX Designer with 6+ years of professional experience across graphic design, UI/UX, digital content, motion design and video editing. Skilled in Figma, Adobe Photoshop, Illustrator and InDesign, with hands-on experience in wireframing, prototyping, responsive design and user-centered design.
                 </p>
             </div>
 
@@ -312,7 +327,7 @@
                             <p class="text-sm font-semibold text-accent-600 dark:text-indigo-400">Versatilo Group</p>
                         </div>
                         <span class="inline-flex w-fit items-center px-3 py-1 rounded-full bg-accent-50 dark:bg-indigo-500/15 text-accent-700 dark:text-indigo-300 text-xs font-semibold">
-                            01 Jun 2023 – Present
+                            01 Jul 2023 – Present
                         </span>
                     </div>
                     <div class="flex flex-wrap gap-1.5 mb-3">
@@ -340,7 +355,7 @@
                             <p class="text-sm font-semibold text-accent-600 dark:text-indigo-400">Cygnet Limited</p>
                         </div>
                         <span class="inline-flex w-fit items-center px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">
-                            22 Jan 2022 – 23 Apr 2023
+                            22 Jan 2022 – 30 Jun 2023
                         </span>
                     </div>
                     <div class="flex flex-wrap gap-1.5 mb-3">
@@ -737,6 +752,32 @@
             const accordionToggle = document.getElementById('accordionToggle');
             accordionToggle.addEventListener('click', () => {
                 accordionItem.classList.toggle('open');
+            });
+
+            // Contact details: click to copy the full value.
+            document.querySelectorAll('.contact-copy').forEach(button => {
+                button.addEventListener('click', async () => {
+                    const value = button.getAttribute('data-copy') || '';
+                    try {
+                        await navigator.clipboard.writeText(value);
+                    } catch (error) {
+                        const helper = document.createElement('textarea');
+                        helper.value = value;
+                        helper.style.position = 'fixed';
+                        helper.style.opacity = '0';
+                        document.body.appendChild(helper);
+                        helper.select();
+                        document.execCommand('copy');
+                        helper.remove();
+                    }
+                    button.classList.add('copied');
+                    const hint = button.querySelector('.copy-hint');
+                    if (hint) hint.textContent = 'Copied';
+                    window.setTimeout(() => {
+                        button.classList.remove('copied');
+                        if (hint) hint.textContent = 'Click to copy';
+                    }, 1800);
+                });
             });
 
             // 4. Scroll Reveal Animation
